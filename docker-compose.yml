@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      LOCAL_TEST_MODE: "true"
+      PORT: 3000
+      HOST: 0.0.0.0
+      APP_ORIGIN: http://localhost:3000
+      DATABASE_URL: postgresql://sensitive_content_app:local_password@db:5432/sensitive_content
+      PHOTO_STORAGE_DIR: /app/private-uploads
+      TRUST_PROXY: "0"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - photo_storage:/app/private-uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sensitive_content
+      POSTGRES_USER: sensitive_content_app
+      POSTGRES_PASSWORD: local_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sensitive_content_app -d sensitive_content"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  photo_storage:

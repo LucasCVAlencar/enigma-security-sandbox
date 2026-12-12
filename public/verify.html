@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify email | Enigma</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">Enigma</a></header>
+  <main class="form-page">
+    <section class="card">
+      <p class="eyebrow">Verification</p>
+      <h1>Verify email</h1>
+      <p id="status" class="muted" role="status">Checking your link...</p>
+      <div id="error" class="notice notice-error" role="alert" hidden></div>
+      <a id="login-link" class="button" href="/login.html" hidden>Go to login</a>
+    </section>
+  </main>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/verify.js" defer></script>
+</body>
+</html>

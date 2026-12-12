@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request access | Enigma</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="auth-page register-page">
+  <header class="site-header"><a class="brand" href="/">Enigma</a><nav><a href="/login.html">Log in</a></nav></header>
+  <main class="form-page">
+    <section class="card">
+      <p class="eyebrow">Get started</p>
+      <h1>Request access</h1>
+      <p class="muted">Create an account to get started. Your request will be reviewed before access is approved.</p>
+      <div id="error" class="notice notice-error" role="alert" hidden></div>
+      <div id="success" class="notice notice-success" role="status" hidden></div>
+      <form id="register-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="100" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="password">Password (more than 12 characters)</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="13" maxlength="128" aria-describedby="password-hint" required>
+        <p id="password-hint" class="muted">Enter at least 13 characters to enable the registration button.</p>
+        <label for="message">Your first message</label>
+        <textarea id="message" name="message" rows="5" maxlength="4000" required></textarea>
+        <div id="turnstile" class="captcha"></div>
+        <button id="register-submit" class="button button-full" type="submit" disabled>Submit request</button>
+      </form>
+      <p class="form-foot">Already have an account? <a href="/login.html">Log in</a>.</p>
+    </section>
+  </main>
+  <script src="/js/api.js" defer></script>
+  <script src="/vendor/argon2-bundled.min.js" defer></script>
+  <script src="/js/password.js" defer></script>
+  <script src="/js/register.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+.npmrc
+.aws/
+.ssh/
+secrets/
+credentials/
+credentials*.json
+secrets*.json
+service-account*.json
+id_rsa
+id_ed25519
+id_ecdsa
+
+# Local databases, dumps, backups, and logs
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.log
+
+# Private user uploads
+private-uploads/*
+!private-uploads/.gitkeep
+
+# Package-manager logs
+npm-debug.log*

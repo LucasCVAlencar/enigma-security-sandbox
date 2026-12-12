@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account | Enigma</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Enigma</a>
+    <nav><span id="welcome" class="welcome"></span><button id="logout" class="link-button" type="button">Log out</button></nav>
+  </header>
+  <main class="dashboard">
+    <h1>My account</h1>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="messages" role="tab" aria-selected="true">Messages</button>
+      <button class="tab" data-tab="photos" role="tab" aria-selected="false">Gallery</button>
+    </div>
+    <section id="panel-messages" class="tab-panel">
+      <div id="message-error" class="notice notice-error" role="alert" hidden></div>
+      <div id="thread" class="thread" aria-live="polite"></div>
+      <form id="message-form" class="message-form">
+        <label for="message">New message</label>
+        <textarea id="message" name="message" rows="3" maxlength="4000" required></textarea>
+        <button class="button" type="submit">Send message</button>
+      </form>
+    </section>
+    <section id="panel-photos" class="tab-panel" hidden>
+      <div id="photo-error" class="notice notice-error" role="alert" hidden></div>
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </main>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/client.js" defer></script>
+</body>
+</html>
