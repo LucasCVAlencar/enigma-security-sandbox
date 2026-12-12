@@ -43,6 +43,14 @@ Use Enigma for security testing only on systems you own or have explicit permiss
 
    This command installs the initial schema; it is not an incremental migration tool.
 
+   Create the local demo client account:
+
+   ```powershell
+   npm run test-user:create
+   ```
+
+   This command is available only when `LOCAL_TEST_MODE=true`.
+
 5. Create the single admin account. The email entered in the terminal must match `SENSITIVE_CONTENT_ADMIN_EMAIL`; the password is entered without being echoed:
 
    ```powershell
@@ -76,8 +84,10 @@ Use this workflow for local testing only. Compose runs PostgreSQL and the app in
 2. Start the database and create the schema:
 
    ```powershell
+   docker compose build app
    docker compose up -d db
    docker compose run --rm app npm run db:setup
+   docker compose run --rm app npm run test-user:create
    ```
 
 3. Start the app:
@@ -95,6 +105,16 @@ Use this workflow for local testing only. Compose runs PostgreSQL and the app in
    Enter the exact email configured in `SENSITIVE_CONTENT_ADMIN_EMAIL`, then provide the admin display name and choose a strong password of at least 12 characters. Password input is hidden, and the password is stored as an Argon2id hash rather than in `.env`.
 
 5. Visit `http://localhost:3000/admin.html` and sign in with the admin email and password you just entered.
+
+## Local demo client account
+
+The following pre-approved client account is for local testing only:
+
+- Name: `test_user`
+- Email: `user@test.com`
+- Password: `usertestspassword`
+
+Create it with `npm run test-user:create`, or use `docker compose run --rm app npm run test-user:create` with Docker Compose. The script refuses to run unless `LOCAL_TEST_MODE=true`. Never deploy this shared test account or its credentials.
 
 ## Environment variables
 

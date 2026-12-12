@@ -1,9 +1,9 @@
 require('dotenv').config();
-const argon2 = require('argon2');
 const { randomUUID } = require('node:crypto');
 const { pool } = require('../src/db');
 const config = require('../src/config');
 const { encrypt, emailLookupHash, normalizeEmail } = require('../src/security/crypto');
+const { hashLoginPassword } = require('../src/security/password');
 const { emailSchema, plainText, passwordSchema } = require('../src/security/input');
 
 function ask(prompt) {
@@ -67,12 +67,7 @@ async function main() {
   }
   const name = plainText(100).parse(await ask('Admin display name: '));
   const password = passwordSchema.parse(await askHidden('Admin password (hidden): '));
-  const passwordHash = await argon2.hash(password, {
-    type: argon2.argon2id,
-    memoryCost: 19456,
-    timeCost: 2,
-    parallelism: 1
-  });
+  const passwordHash = await hashLoginPassword(password, email);
   const encryptedEmail = encrypt(email);
   const encryptedName = encrypt(name);
 
